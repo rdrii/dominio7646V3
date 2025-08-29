@@ -1,0 +1,27 @@
+PASSO 1 – Preparar o ambiente Python
+Instale o Python 3.12+ (ou a versão que você usa).
+Você pode instalar silenciosamente via CMD: 
+  python-3.12.0-amd64.exe /quiet InstallAllUsers=1 PrependPath=1 Include_test=0
+Instale as bibliotecas necessárias: 
+  pip install requests beautifulsoup4 openpyxl
+
+PASSO 2 – Preparar o modelo .xlsm
+Abra o Excel e crie um arquivo novo.
+Adicione a macro de formatação via módul
+Salve o arquivo como modelo.xlsm na mesma pasta do script consulta_dominios.py.
+
+⚠️ Importante: o nome deve ser exatamente modelo.xlsm e estar na mesma pasta do script.
+
+PASSO 3 – Gerar o executável com PyInstaller
+Abra o terminal/cmd na pasta onde está o script e o modelo.xlsm.
+Rode o comando:
+  python -m PyInstaller --onefile --windowed --hidden-import=openpyxl --add-data "modelo.xlsm;." consulta_dominios.py
+Explicando cada parâmetro:
+  --onefile → gera um único arquivo .exe.
+  --windowed → evita abrir o console (GUI apenas).
+  --hidden-import=openpyxl → garante que o openpyxl seja incluído.
+  --add-data "modelo.xlsm;." → inclui o arquivo modelo dentro do executável.
+  consulta_dominios.py → seu script principal.
+
+Depois que o comando terminar, o executável estará em:
+  dist\consulta_dominios.exe
